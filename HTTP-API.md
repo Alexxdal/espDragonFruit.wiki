@@ -1,4 +1,3 @@
-# HTTP API
 Master board use an http server for UI, this is a list of API call:
 
 ## GET /status
