@@ -2,7 +2,7 @@ Master board use an http server for UI, this is a list of API call:
 
 ## GET /status
 Returns a JSON string with information and status for master and slaves
-### Response:
+#### Response:
 ```
 {
   "master": {
@@ -116,10 +116,11 @@ Returns a JSON string with information and status for master and slaves
 }
 ```
 
+***
 
 ## POST /api/wifi_scan
 Start wifi scan on master or slave
-### Payload:
+#### Payload:
 ```
 {
   "device": "master", //slave1, slave2, slave3
@@ -128,19 +129,21 @@ Start wifi scan on master or slave
   "passive": false
 }
 ```
-### Response:
-Scan started
+#### Response:
+When scan start succefully we should get this response
 ```
 {"status":"started"}
 ```
 
+***
+
 ## GET /api/wifi_scan
 Get the scan status or results
-### Uri
+ #### Uri
 ```
 /api/wifi_scan?device=master //slave1, slave2, slave3
 ```
-### Response:
+#### Response
 State can be "idle", "scanning" or "done"
 ```
 {
