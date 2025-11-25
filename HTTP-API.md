@@ -2,6 +2,7 @@ Master board use an http server for UI, this is a list of API call:
 
 ## GET /status
 Returns a JSON string with information and status for master and slaves
+### Response:
 ```
 {
   "master": {
@@ -112,5 +113,68 @@ Returns a JSON string with information and status for master and slaves
       "mode": 1
     }
   }
+}
+```
+
+
+## POST /api/wifi_scan
+Start wifi scan on master or slave
+### Payload:
+```
+{
+  "device": "master", //slave1, slave2, slave3
+  "scantime": 200,
+  "channel": 0,
+  "passive": false
+}
+```
+### Response:
+Scan started
+```
+{"status":"started"}
+```
+
+## GET /api/wifi_scan
+Get the scan status or results
+### Uri
+```
+/api/wifi_scan?device=master //slave1, slave2, slave3
+```
+### Response:
+State can be "idle", "scanning" or "done"
+```
+{
+  "state": "done",
+  "error": 0,
+  "ap_num": 1,
+  "results": [
+    {
+      "ssid": "espDragonFruit",
+      "rssi": -3,
+      "primary_channel": 1,
+      "secondary_channel": 1,
+      "bssid": "D0:CF:13:25:75:31",
+      "authmode": "WPA2-PSK",
+      "pairwise_cipher": "CCMP",
+      "group_cipher": "CCMP",
+      "wps": false,
+      "phy_11b": 1,
+      "phy_11g": 1,
+      "phy_11n": 1,
+      "phy_11a": 0,
+      "phy_11ac": 0,
+      "phy_11ax": 0,
+      "phy_lr": 0,
+      "ant": 0,
+      "ftm_responder": 0,
+      "ftm_initiator": 0,
+      "country_code": "CN ",
+      "schan": 1,
+      "nchan": 13,
+      "max_tx_power": 20,
+      "policy": 0,
+      "wifi_5g_channel_mask": 0
+    }
+  ]
 }
 ```
